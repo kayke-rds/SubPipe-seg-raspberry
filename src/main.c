@@ -208,13 +208,25 @@ static void run_worker(int wid, int n_workers, int n_warmup,
                                              MEAN, STD, &lb);
         double t1 = now_sec();
 
-        if (cfg->kind == NET_YOLO26) yolo_forward(input_nchw);
+        if (cfg->kind == NET_YOLO26) {
+            yolo_forward(input_nchw);
+            if (cfg->kind == NET_YOLO26 && strcmp(stem, "1693574277.173") == 0) {
+                const float *o0 = yolo_output0();
+                const float *o1 = yolo_output1();
+                for (int d = 0; d < 5; d++)
+                    printf("C    det %d: box=[%.3f %.3f %.3f %.3f] score=%.6f\n",
+                           d, o0[d*38+0], o0[d*38+1], o0[d*38+2], o0[d*38+3], o0[d*38+4]);
+                printf("C    proto[0, 0, :4]: [%.5f %.5f %.5f %.5f]\n", o1[0], o1[1], o1[2], o1[3]);
+                fflush(stdout);
+            }
+        }
         else                         fastscnn_forward(input_nchw);
         double t2 = now_sec();
 
         if (cfg->kind == NET_YOLO26) {
-            decode_mask_for_detection(yolo_output1(), yolo_output0(),
-                                      0, cfg->in_h, cfg->in_w, pred_mask);
+            decode_masks_semantic(yolo_output1(), yolo_output0(),
+                                  TOPK, 0.25f, cfg->in_h, cfg->in_w, pred_mask);
+
         } else {
             int y_zp = fastscnn_output_zp();
             if (cfg->bilinear)
@@ -395,7 +407,7 @@ int main(int argc, char **argv)
     if (n_workers < 1)  n_workers = 1;
     if (n_workers > 32) n_workers = 32;
 
-    int n_warmup = (argc > 7) ? atoi(argv[7]) : 5;
+    int n_warmup = (argc > 7) ? atoi(argv[7]) : 0;
     if (n_warmup < 0) n_warmup = 0;
 
     mkdir(dir_out, 0755);

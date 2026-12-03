@@ -1,13 +1,13 @@
 /* yolo26n_seg_layout.h -- GERADO por export_yolo26n_seg.py. NAO EDITAR.
- * Origem: best.onnx  (Ultralytics YOLO26n-seg model trained on /home/Cake/Documentos/UFRB/TCC/SubPipeOriginalDivision/train/fold3_data.yaml)
+ * Origem: best.onnx  (Ultralytics YOLO26n-seg model trained on /home/Cake/Documentos/UFRB/TCC/SubPipeOriginalDivision/train/fold4_data.yaml)
  * Blob: float32 little-endian, tensores alinhados a 64 B; offsets em NUMERO DE FLOATS a partir do inicio. */
 #ifndef YOLO26N_SEG_LAYOUT_H
 #define YOLO26N_SEG_LAYOUT_H
 #include <stdint.h>
 
 #define YOLO_WEIGHTS_FILE   "yolo26n_seg_weights.bin"
-#define YOLO_WEIGHTS_FLOATS 2689168u
-#define YOLO_WEIGHTS_BYTES  10756672u
+#define YOLO_WEIGHTS_FLOATS 2703872u
+#define YOLO_WEIGHTS_BYTES  10815488u
 #define YOLO_ALIGN_FLOATS   16
 
 /* ---- constantes do modelo (todas lidas do ONNX) ---- */
@@ -248,42 +248,42 @@ static const ConvDesc YOLO_CONV[CV_COUNT] = {
     /*  79 model.23  model.23.one2one_cv2.0.1.conv */ {2264608u, 2266912u, 16, 16, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
     /*  80 model.23  model.23.one2one_cv2.0.2 */ {2266928u, 2266992u, 16, 4, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 40, 40, 40, 40},
     /*  81 model.23  model.23.one2one_cv3.0.0.0.conv */ {2267008u, 2267584u, 64, 64, 64, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
-    /*  82 model.23  model.23.one2one_cv3.0.0.1.conv */ {2267648u, 2271744u, 64, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
-    /*  83 model.23  model.23.one2one_cv3.0.1.0.conv */ {2271808u, 2272384u, 64, 64, 64, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
-    /*  84 model.23  model.23.one2one_cv3.0.1.1.conv */ {2272448u, 2276544u, 64, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
-    /*  85 model.23  model.23.one2one_cv3.0.2 */ {2276608u, 2276672u, 64, 1, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 40, 40, 40, 40},
-    /*  86 model.23  model.23.one2one_cv4.0.0.conv */ {2276688u, 2295120u, 64, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
-    /*  87 model.23  model.23.one2one_cv4.0.1.conv */ {2295152u, 2304368u, 32, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
-    /*  88 model.23  model.23.one2one_cv4.0.2 */ {2304400u, 2305424u, 32, 32, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 40, 40, 40, 40},
-    /*  89 model.23  model.23.one2one_cv2.1.0.conv */ {2305456u, 2323888u, 128, 16, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
-    /*  90 model.23  model.23.one2one_cv2.1.1.conv */ {2323904u, 2326208u, 16, 16, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
-    /*  91 model.23  model.23.one2one_cv2.1.2 */ {2326224u, 2326288u, 16, 4, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 20, 20, 20, 20},
-    /*  92 model.23  model.23.one2one_cv3.1.0.0.conv */ {2326304u, 2327456u, 128, 128, 128, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
-    /*  93 model.23  model.23.one2one_cv3.1.0.1.conv */ {2327584u, 2335776u, 128, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
-    /*  94 model.23  model.23.one2one_cv3.1.1.0.conv */ {2335840u, 2336416u, 64, 64, 64, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
-    /*  95 model.23  model.23.one2one_cv3.1.1.1.conv */ {2336480u, 2340576u, 64, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
-    /*  96 model.23  model.23.one2one_cv3.1.2 */ {2340640u, 2340704u, 64, 1, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 20, 20, 20, 20},
-    /*  97 model.23  model.23.one2one_cv4.1.0.conv */ {2340720u, 2377584u, 128, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
-    /*  98 model.23  model.23.one2one_cv4.1.1.conv */ {2377616u, 2386832u, 32, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
-    /*  99 model.23  model.23.one2one_cv4.1.2 */ {2386864u, 2387888u, 32, 32, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 20, 20, 20, 20},
-    /* 100 model.23  model.23.one2one_cv2.2.0.conv */ {2387920u, 2424784u, 256, 16, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
-    /* 101 model.23  model.23.one2one_cv2.2.1.conv */ {2424800u, 2427104u, 16, 16, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
-    /* 102 model.23  model.23.one2one_cv2.2.2 */ {2427120u, 2427184u, 16, 4, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 10, 10, 10, 10},
-    /* 103 model.23  model.23.one2one_cv3.2.0.0.conv */ {2427200u, 2429504u, 256, 256, 256, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
-    /* 104 model.23  model.23.one2one_cv3.2.0.1.conv */ {2429760u, 2446144u, 256, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
-    /* 105 model.23  model.23.one2one_cv3.2.1.0.conv */ {2446208u, 2446784u, 64, 64, 64, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
-    /* 106 model.23  model.23.one2one_cv3.2.1.1.conv */ {2446848u, 2450944u, 64, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
-    /* 107 model.23  model.23.one2one_cv3.2.2 */ {2451008u, 2451072u, 64, 1, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 10, 10, 10, 10},
-    /* 108 model.23  model.23.one2one_cv4.2.0.conv */ {2451088u, 2524816u, 256, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
-    /* 109 model.23  model.23.one2one_cv4.2.1.conv */ {2524848u, 2534064u, 32, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
-    /* 110 model.23  model.23.one2one_cv4.2.2 */ {2534096u, 2535120u, 32, 32, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 10, 10, 10, 10},
-    /* 111 model.23  model.23.proto.feat_refine.0.conv */ {2535152u, 2543344u, 128, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
-    /* 112 model.23  model.23.proto.feat_refine.1.conv */ {2543408u, 2559792u, 256, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
-    /* 113 model.23  model.23.proto.feat_fuse.conv */ {2559856u, 2596720u, 64, 64, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
-    /* 114 model.23  model.23.proto.cv1.conv */ {2596784u, 2633648u, 64, 64, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
-    /* 115 model.23  model.23.proto.upsample */ {2633712u, 2650096u, 64, 64, 1, 2, 2, 0, ACT_NONE, KIND_CONVT, 40, 40, 80, 80},
-    /* 116 model.23  model.23.proto.cv2.conv */ {2650160u, 2687024u, 64, 64, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 80, 80, 80, 80},
-    /* 117 model.23  model.23.proto.cv3.conv */ {2687088u, 2689136u, 64, 32, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 80, 80, 80, 80},
+    /*  82 model.23  model.23.one2one_cv3.0.0.1.conv */ {2267648u, 2272768u, 64, 80, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
+    /*  83 model.23  model.23.one2one_cv3.0.1.0.conv */ {2272848u, 2273568u, 80, 80, 80, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
+    /*  84 model.23  model.23.one2one_cv3.0.1.1.conv */ {2273648u, 2280048u, 80, 80, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
+    /*  85 model.23  model.23.one2one_cv3.0.2 */ {2280128u, 2280208u, 80, 1, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 40, 40, 40, 40},
+    /*  86 model.23  model.23.one2one_cv4.0.0.conv */ {2280224u, 2298656u, 64, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
+    /*  87 model.23  model.23.one2one_cv4.0.1.conv */ {2298688u, 2307904u, 32, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
+    /*  88 model.23  model.23.one2one_cv4.0.2 */ {2307936u, 2308960u, 32, 32, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 40, 40, 40, 40},
+    /*  89 model.23  model.23.one2one_cv2.1.0.conv */ {2308992u, 2327424u, 128, 16, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
+    /*  90 model.23  model.23.one2one_cv2.1.1.conv */ {2327440u, 2329744u, 16, 16, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
+    /*  91 model.23  model.23.one2one_cv2.1.2 */ {2329760u, 2329824u, 16, 4, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 20, 20, 20, 20},
+    /*  92 model.23  model.23.one2one_cv3.1.0.0.conv */ {2329840u, 2330992u, 128, 128, 128, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
+    /*  93 model.23  model.23.one2one_cv3.1.0.1.conv */ {2331120u, 2341360u, 128, 80, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
+    /*  94 model.23  model.23.one2one_cv3.1.1.0.conv */ {2341440u, 2342160u, 80, 80, 80, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
+    /*  95 model.23  model.23.one2one_cv3.1.1.1.conv */ {2342240u, 2348640u, 80, 80, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
+    /*  96 model.23  model.23.one2one_cv3.1.2 */ {2348720u, 2348800u, 80, 1, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 20, 20, 20, 20},
+    /*  97 model.23  model.23.one2one_cv4.1.0.conv */ {2348816u, 2385680u, 128, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
+    /*  98 model.23  model.23.one2one_cv4.1.1.conv */ {2385712u, 2394928u, 32, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
+    /*  99 model.23  model.23.one2one_cv4.1.2 */ {2394960u, 2395984u, 32, 32, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 20, 20, 20, 20},
+    /* 100 model.23  model.23.one2one_cv2.2.0.conv */ {2396016u, 2432880u, 256, 16, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
+    /* 101 model.23  model.23.one2one_cv2.2.1.conv */ {2432896u, 2435200u, 16, 16, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
+    /* 102 model.23  model.23.one2one_cv2.2.2 */ {2435216u, 2435280u, 16, 4, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 10, 10, 10, 10},
+    /* 103 model.23  model.23.one2one_cv3.2.0.0.conv */ {2435296u, 2437600u, 256, 256, 256, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
+    /* 104 model.23  model.23.one2one_cv3.2.0.1.conv */ {2437856u, 2458336u, 256, 80, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
+    /* 105 model.23  model.23.one2one_cv3.2.1.0.conv */ {2458416u, 2459136u, 80, 80, 80, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
+    /* 106 model.23  model.23.one2one_cv3.2.1.1.conv */ {2459216u, 2465616u, 80, 80, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
+    /* 107 model.23  model.23.one2one_cv3.2.2 */ {2465696u, 2465776u, 80, 1, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 10, 10, 10, 10},
+    /* 108 model.23  model.23.one2one_cv4.2.0.conv */ {2465792u, 2539520u, 256, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
+    /* 109 model.23  model.23.one2one_cv4.2.1.conv */ {2539552u, 2548768u, 32, 32, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
+    /* 110 model.23  model.23.one2one_cv4.2.2 */ {2548800u, 2549824u, 32, 32, 1, 1, 1, 0, ACT_NONE, KIND_CONV, 10, 10, 10, 10},
+    /* 111 model.23  model.23.proto.feat_refine.0.conv */ {2549856u, 2558048u, 128, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 20, 20, 20, 20},
+    /* 112 model.23  model.23.proto.feat_refine.1.conv */ {2558112u, 2574496u, 256, 64, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 10, 10, 10, 10},
+    /* 113 model.23  model.23.proto.feat_fuse.conv */ {2574560u, 2611424u, 64, 64, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
+    /* 114 model.23  model.23.proto.cv1.conv */ {2611488u, 2648352u, 64, 64, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 40, 40, 40, 40},
+    /* 115 model.23  model.23.proto.upsample */ {2648416u, 2664800u, 64, 64, 1, 2, 2, 0, ACT_NONE, KIND_CONVT, 40, 40, 80, 80},
+    /* 116 model.23  model.23.proto.cv2.conv */ {2664864u, 2701728u, 64, 64, 1, 3, 1, 1, ACT_SILU, KIND_CONV, 80, 80, 80, 80},
+    /* 117 model.23  model.23.proto.cv3.conv */ {2701792u, 2703840u, 64, 32, 1, 1, 1, 0, ACT_SILU, KIND_CONV, 80, 80, 80, 80},
 };
 
 #define CONV_W(blob, id) ((blob) + YOLO_CONV[id].w_off)

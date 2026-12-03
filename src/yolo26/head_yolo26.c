@@ -138,11 +138,10 @@ void proto26(float *A, const float *blob,
 
     conv2d(&Tp4, &Tp4_ref, CV_model_23_proto_feat_refine_0, blob);
     resize_nearest(&Tp4_ref, &Tp4_up, 2);
+    add_tensor(&Tp3, &Tp4_up, &Tsum_p3r4);
 
     conv2d(&Tp5, &Tp5_ref, CV_model_23_proto_feat_refine_1, blob);
     resize_nearest(&Tp5_ref, &Tp5_up, 4);
-
-    add_tensor(&Tp3, &Tp4_up, &Tsum_p3r4);
     add_inplace(&Tsum_p3r4, &Tp5_up);
 
     conv2d(&Tsum_p3r4, &Tfuse, CV_model_23_proto_feat_fuse, blob);

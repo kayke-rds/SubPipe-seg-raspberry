@@ -53,4 +53,8 @@ void decode_fastscnn_mask_int8(const int8_t *output, int h, int w,
                                float scale, int zero_point, float threshold,
                                uint8_t *out_mask);
 
+void decode_masks_semantic(const float *proto, const float *output0,
+                           int topk, float conf_thresh,
+                           int img_h, int img_w, uint8_t *out_mask);
+
 #endif

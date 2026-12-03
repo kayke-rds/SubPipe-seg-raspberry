@@ -78,6 +78,87 @@ void decode_mask_for_detection(const float *proto, const float *output0,
     }
 }
 
+void decode_masks_semantic(const float *proto, const float *output0,
+                           int topk, float conf_thresh,
+                           int img_h, int img_w, uint8_t *out_mask)
+{
+    const int PROTO_C = 32, PROTO_H = 80, PROTO_W = 80;
+    const float scale_y = (float)PROTO_H / (float)img_h;
+    const float scale_x = (float)PROTO_W / (float)img_w;
+
+    memset(out_mask, 0, (size_t)img_h * img_w);
+
+    static float mask80[80 * 80];
+
+    for (int d = 0; d < topk; d++) {
+        const float *row = output0 + (size_t)d * 38;
+        float score = row[4];
+
+        /* output0 ja esta ordenado por score decrescente em head_decode_topk */
+        if (score < conf_thresh) break;
+
+        /* Limites da bounding box clampados na imagem */
+        int x_start = (int)ceilf(row[0]);
+        int y_start = (int)ceilf(row[1]);
+        int x_end   = (int)floorf(row[2]);
+        int y_end   = (int)floorf(row[3]);
+
+        if (x_start < 0) x_start = 0;
+        if (y_start < 0) y_start = 0;
+        if (x_end >= img_w) x_end = img_w - 1;
+        if (y_end >= img_h) y_end = img_h - 1;
+        if (x_start > x_end || y_start > y_end) continue;
+
+        /* Combinacao linear dos 32 prototipos + sigmoide */
+        const float *coeffs = row + 6;
+        memset(mask80, 0, sizeof(mask80));
+
+        for (int k = 0; k < PROTO_C; k++) {
+            float c = coeffs[k];
+            if (c == 0.0f) continue;
+            const float *p = proto + (size_t)k * PROTO_H * PROTO_W;
+            for (int i = 0; i < PROTO_H * PROTO_W; i++)
+                mask80[i] += c * p[i];
+        }
+        for (int i = 0; i < PROTO_H * PROTO_W; i++)
+            mask80[i] = 1.0f / (1.0f + expf(-mask80[i]));
+
+        /* Upsample bilinear apenas dentro da bbox e acumula em out_mask */
+        for (int y = y_start; y <= y_end; y++) {
+            float src_y = ((float)y + 0.5f) * scale_y - 0.5f;
+            int y0 = (int)floorf(src_y);
+            float dy = src_y - (float)y0;
+            int y1i = y0 + 1;
+            if (y0 < 0) { y0 = 0; dy = 0.0f; y1i = 0; }
+            if (y1i >= PROTO_H) { y1i = PROTO_H - 1; dy = 0.0f; }
+
+            uint8_t *out_row = out_mask + (size_t)y * img_w;
+
+            for (int x = x_start; x <= x_end; x++) {
+                if (out_row[x]) continue; /* ja marcado por outra instancia */
+
+                float src_x = ((float)x + 0.5f) * scale_x - 0.5f;
+                int x0 = (int)floorf(src_x);
+                float dx = src_x - (float)x0;
+                int x1i = x0 + 1;
+                if (x0 < 0) { x0 = 0; dx = 0.0f; x1i = 0; }
+                if (x1i >= PROTO_W) { x1i = PROTO_W - 1; dx = 0.0f; }
+
+                float v00 = mask80[(size_t)y0  * PROTO_W + x0 ];
+                float v01 = mask80[(size_t)y0  * PROTO_W + x1i];
+                float v10 = mask80[(size_t)y1i * PROTO_W + x0 ];
+                float v11 = mask80[(size_t)y1i * PROTO_W + x1i];
+                float top = v00 * (1.0f - dx) + v01 * dx;
+                float bot = v10 * (1.0f - dx) + v11 * dx;
+                float val = top * (1.0f - dy) + bot * dy;
+
+                if (val > 0.5f)
+                    out_row[x] = 1;
+            }
+        }
+    }
+}
+
 /* ============================================================== */
 /* YOLO26 — decode alternativo (channel-first: 4+classes+32)      */
 /* Preservado de versões anteriores; NÃO é usado pelo bench       */
