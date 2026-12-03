@@ -36,6 +36,11 @@ void compose_output(const uint8_t *img_rgb, int sw, int sh,
 void fastscnn_binarize_bilinear(const int8_t *logits, int h, int w, int y_zp,
                                 uint8_t *mask, int oh, int ow);
 
+void fastscnn_binarize_fp32(const float *logits, int n, uint8_t *out_mask);
+
+void fastscnn_binarize_bilinear_fp32(const float *logits, int h, int w,
+                                     uint8_t *mask, int oh, int ow);
+
 void decode_mask_for_detection_multi(const float *proto, const float *output0,
                                      int num_classes, int num_anchors,
                                      int det, int img_h, int img_w,

@@ -275,6 +275,41 @@ void fastscnn_binarize_bilinear(const int8_t *logits, int h, int w, int y_zp,
     }
 }
 
+void fastscnn_binarize_fp32(const float *logits, int n, uint8_t *out_mask)
+{
+    for (int i = 0; i < n; i++)
+        out_mask[i] = (logits[i] > 0.0f) ? 1 : 0;
+}
+
+void fastscnn_binarize_bilinear_fp32(const float *logits, int h, int w,
+                                     uint8_t *mask, int oh, int ow)
+{
+    for (int oy = 0; oy < oh; oy++) {
+        float sy = (oy + 0.5f) * (float)h / (float)oh - 0.5f;
+        int y0 = (int)floorf(sy);
+        float fy = sy - (float)y0;
+        int y1 = y0 + 1;
+        if (y0 < 0) { y0 = 0; fy = 0.0f; y1 = 0; }
+        if (y1 >= h) { y1 = h - 1; fy = 0; }
+
+        for (int ox = 0; ox < ow; ox++) {
+            float sx = (ox + 0.5f) * (float)w / (float)ow - 0.5f;
+            int x0 = (int)floorf(sx);
+            float fx = sx - (float)x0;
+            int x1 = x0 + 1;
+            if (x0 < 0) { x0 = 0; fx = 0.0f; x1 = 0; }
+            if (x1 >= w) { x1 = w - 1; fx = 0; }
+
+            float v = (logits[y0 * w + x0] * (1.0f - fx)
+                     + logits[y0 * w + x1] * fx) * (1.0f - fy)
+                    + (logits[y1 * w + x0] * (1.0f - fx)
+                     + logits[y1 * w + x1] * fx) * fy;
+
+            mask[oy * ow + ox] = (v > 0.0f) ? 1 : 0;
+        }
+    }
+}
+
 /* Variante "simples" (por pixel, sem bilinear) preservada */
 void decode_fastscnn_mask_int8(
     const int8_t *output, int h, int w,
