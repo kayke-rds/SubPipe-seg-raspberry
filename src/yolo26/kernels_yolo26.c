@@ -1,4 +1,4 @@
-/* kernels.c -- primitivas de calculo. */
+/* kernels_yolo26.c -- primitivas de calculo. */
 #include "yolo26n_seg.h"
 
 static inline float silu_f(float x){ return x / (1.0f + expf(-x)); }

@@ -1,4 +1,4 @@
-/* head.c -- Segment26 (branch + decode + topk) e Proto26. */
+/* head_yolo26.c -- Segment26 (branch + decode + topk) e Proto26. */
 #include "yolo26n_seg.h"
 
 
@@ -50,7 +50,7 @@ void head_decode_topk(float *A, int t_box_2100, int t_score_2100, int t_coef_210
     /* Tabelas analiticas: anchors (cx,cy) por nivel e strides. */
     static const int SZ[3]    = { 40, 20, 10 };
     static const float STR[3] = { 8.f, 16.f, 32.f };
-    enum { N = N_ANCHORS };   /* agora sim é constante de compilação */
+    enum { N = N_ANCHORS };
     static float CX[N], CY[N], ST[N];
 
     static int   inited = 0;

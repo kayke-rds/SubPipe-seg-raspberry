@@ -9,8 +9,8 @@ float *yolo_arena(void){ return g_arena; }
 const float *yolo_weights(void){ return g_weights; }
 
 #define TVi(id)  TV(g_arena, (TensorId)(id))
-#define W  g_weights
-#define A  g_arena
+#define W g_weights
+#define A g_arena
 
 
 /* -------- bloco PSABlock inline (para c3k2_c e c2psa) --------

@@ -13,12 +13,13 @@ CSTD     := -std=c11
 WARN     := -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare
 OPT      := -O3 -funroll-loops -march=native -ftree-vectorize -fno-math-errno -fno-trapping-math -std=c11
 INCLUDES := -I . -I common -I preprocess -I postprocess \
-            -I fast_scnn_int8 -I generated
+            -I fast_scnn_int8 -I generated -I yolo26
 CFLAGS   := $(CSTD) $(WARN) $(OPT) $(INCLUDES)
 LDFLAGS  := -lm
 
 # ---------- fontes compiladas no bench ----------
-YOLO_SRC   := blocks.c yolo26_forward.c head.c kernels.c yolo26n_seg_mem.c
+YOLO_SRC   := yolo26/blocks_yolo26.c yolo26/yolo26_forward.c yolo26/head_yolo26.c \
+			  yolo26/kernels_yolo26.c yolo26/yolo26n_seg_mem.c
 FSCNN_SRC  := fast_scnn_int8/fastscnn_forward.c \
               fast_scnn_int8/kernels_int8.c
 COMMON_SRC := common/image_io.c \

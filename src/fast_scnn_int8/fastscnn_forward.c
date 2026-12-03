@@ -1,4 +1,4 @@
-/* fastscnn_runtime.c -- Fast-SCNN INT8 (40 convs) + PPM em FP32.
+/* fastscnn_forward.c -- Fast-SCNN INT8 (40 convs) + PPM em FP32.
  *
  * Ordem de execução (a numeração em `t=` casa com birth/death do tensors_c.csv):
  *   t=0..4    learning_to_downsample
@@ -19,6 +19,7 @@
 #include "fastscnn_weights.h"
 #include "fastscnn_ppm_fp32.h"
 #include "kernels_int8.h"
+#include <time.h>
 
 /* ---- estado global ---- */
 static uint8_t *g_weights = NULL;

@@ -1,4 +1,4 @@
-/* blocks.c -- C3k2 A/B/C, SPPF, C2PSA, Attention. */
+/* blocks_yolo26.c -- C3k2 A/B/C, SPPF, C2PSA, Attention. */
 #include "yolo26n_seg.h"
 
 /* helper: view de um intervalo de canais de um tensor NCHW contiguo. */
